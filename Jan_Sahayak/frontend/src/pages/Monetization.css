@@ -1,0 +1,161 @@
+.monetize-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+.finance-dashboard {
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+}
+
+.balance-card {
+  padding: var(--space-24);
+  border-radius: var(--radius-xl);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: 0 12px 24px -8px rgba(255, 180, 166, 0.4);
+}
+
+[data-theme="light"] {
+  .balance-card {
+    background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, #d86851 100%);
+  }
+}
+
+.balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0.9;
+}
+
+.balance-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge-light {
+  background: rgba(255, 255, 255, 0.2);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.withdraw-btn {
+  display: flex;
+  align-items: center;
+  background: var(--md-sys-color-on-primary);
+  color: var(--md-sys-color-primary);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-pill);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.withdraw-btn:hover {
+  transform: translateY(-2px);
+  background: var(--md-sys-color-surface);
+}
+
+.deals-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.deal-card {
+  padding: var(--space-16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.deal-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.deal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.apply-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 180, 166, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.apply-btn:hover {
+  background: rgba(255, 180, 166, 0.2);
+}
+
+.pitch-generator {
+  padding: var(--space-20);
+  background: rgba(255, 180, 166, 0.05);
+  border-color: rgba(255, 180, 166, 0.1);
+}
+
+[data-theme="light"] {
+  .pitch-generator {
+    background: var(--md-sys-color-primary-container);
+    border-color: transparent;
+  }
+}
+
+.pitch-header {
+  display: flex;
+  align-items: center;
+}
+
+.ml-12 {
+  margin-left: var(--space-12);
+}
+
+.pitch-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.brand-input {
+  background: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-surface-variant);
+  border-radius: var(--radius-md);
+  padding: var(--space-12) var(--space-16);
+  color: var(--md-sys-color-on-surface);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.brand-input:focus {
+  border-color: var(--md-sys-color-primary);
+}
+
+.generate-pitch-btn {
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.generate-pitch-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+

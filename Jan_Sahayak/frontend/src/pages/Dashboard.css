@@ -1,0 +1,183 @@
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 90px; /* Space for input area */
+}
+
+.page-header {
+  padding: var(--space-32) var(--space-24) var(--space-24);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  border-top: none;
+  background: rgba(18, 18, 18, 0.85);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+[data-theme="light"] {
+  .page-header {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.inline-icon {
+  color: var(--md-sys-color-primary);
+  vertical-align: middle;
+  margin-left: var(--space-8);
+}
+
+.ideas-feed {
+  flex: 1;
+  padding: var(--space-24);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-16);
+  opacity: 0.8;
+}
+
+.empty-icon-wrap {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--md-sys-color-surface-variant);
+  border-radius: var(--radius-pill);
+}
+
+.idea-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.idea-card {
+  padding: var(--space-24);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  border-left: 4px solid var(--md-sys-color-primary);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.remove-btn {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  color: var(--md-sys-color-outline);
+  padding: var(--space-4);
+  background: transparent;
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+}
+
+.remove-btn:hover {
+  background: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-error);
+}
+
+.idea-html-content {
+  line-height: 1.6;
+}
+
+.idea-html-content h1 {
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: var(--space-12);
+}
+
+.idea-html-content img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: var(--space-12) 0;
+}
+
+.idea-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-8);
+}
+
+.badge {
+  background: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.generate-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: rgba(255, 180, 166, 0.1);
+  color: var(--md-sys-color-primary);
+  border: 1px solid rgba(255, 180, 166, 0.2);
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.generate-btn:hover {
+  background: rgba(255, 180, 166, 0.2);
+  box-shadow: 0 0 12px rgba(255, 180, 166, 0.15);
+}
+
+/* Floating Action Button for Mobile */
+.fab {
+  position: fixed;
+  bottom: 100px; /* Above bottom nav */
+  right: var(--space-24);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-sys-color-on-primary);
+  box-shadow: var(--shadow-4);
+  cursor: pointer;
+  z-index: 30;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+@media (min-width: 768px) {
+  .fab {
+    bottom: var(--space-32);
+    /* On desktop, keep it bound to the main content width minus right padding */
+    right: calc(50% - 600px + var(--space-32)); 
+  }
+}
+
+
+

@@ -1,0 +1,180 @@
+.rich-editor-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  margin-bottom: var(--space-24);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  background: var(--md-sys-color-surface-variant);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] {
+  .editor-toolbar {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+}
+
+.toolbar-btn {
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--md-sys-color-on-surface);
+}
+
+[data-theme="light"] {
+  .toolbar-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--md-sys-color-outline);
+  margin: 0 var(--space-4);
+  opacity: 0.5;
+}
+
+.editor-title-container {
+  padding: var(--space-16) var(--space-16) 0;
+}
+
+.editor-title-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--md-sys-color-on-surface);
+  padding-bottom: var(--space-8);
+  outline: none;
+}
+
+.editor-title-input::placeholder {
+  color: var(--md-sys-color-outline);
+}
+
+[data-theme="light"] {
+  .editor-title-input {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+.editor-content {
+  min-height: 150px;
+  padding: var(--space-16);
+  color: var(--md-sys-color-on-surface);
+  outline: none;
+  max-height: 50vh;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.editor-content[data-placeholder]:empty:before {
+  content: attr(data-placeholder);
+  color: var(--md-sys-color-outline);
+  pointer-events: none;
+  display: block; /* For Firefox */
+}
+
+/* Base styles for inside the editor */
+.editor-content h1 {
+  font-family: var(--font-family-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: var(--space-12);
+  margin-top: 0;
+}
+
+.editor-content img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: var(--space-12) 0;
+  display: block;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--md-sys-color-surface-variant);
+}
+
+[data-theme="light"] {
+  .editor-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+}
+
+.cancel-btn {
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  border: none;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] {
+  .cancel-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.save-note-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: none;
+  padding: var(--space-12) var(--space-24); /* Increased padding to fix cramped text */
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-note-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.save-note-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

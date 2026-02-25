@@ -1,0 +1,269 @@
+:root {
+  /* Colors - Nothing OS / Monochrome Core */
+  --md-sys-color-background: #000000;
+  --md-sys-color-on-background: #ffffff;
+  --md-sys-color-surface: #121212;
+  --md-sys-color-on-surface: #e3e3e3;
+  --md-sys-color-surface-variant: #2d2d2d;
+  --md-sys-color-on-surface-variant: #c4c7c5;
+  --md-sys-color-outline: #8e918f;
+
+  /* Colors - Material 3 Expressive Accents (vibrant, high contrast) */
+  --md-sys-color-primary: #ffb4a6; /* Vibrant Coral */
+  --md-sys-color-on-primary: #551e13;
+  --md-sys-color-primary-container: #772b1d;
+  --md-sys-color-on-primary-container: #ffdad3;
+
+  --md-sys-color-secondary: #ffb4ab;
+  --md-sys-color-on-secondary: #561e16;
+  --md-sys-color-secondary-container: #733328;
+  --md-sys-color-on-secondary-container: #ffdad4;
+
+  --md-sys-color-tertiary: #dfc66b;
+  --md-sys-color-on-tertiary: #3b3000;
+  --md-sys-color-tertiary-container: #554600;
+  --md-sys-color-on-tertiary-container: #ffe17d;
+
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+
+  --md-sys-color-success: #9bd671;
+  --md-sys-color-on-success: #133800;
+
+  /* Typography - Accessible, Large (Google Fonts - Outfit & Inter) */
+  --font-family-display:
+    "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-family-body:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+
+  /* Elevation & Shadows */
+  --shadow-1: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --shadow-2: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --shadow-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+
+  /* Radii for M3 / Nothing OS shapes */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+}
+
+[data-theme="light"] {
+    --md-sys-color-background: #ffffff;
+    --md-sys-color-on-background: #1a1c19;
+    --md-sys-color-surface: #fdfdfc;
+    --md-sys-color-on-surface: #1a1c19;
+    --md-sys-color-surface-variant: #e1e3de;
+    --md-sys-color-on-surface-variant: #444843;
+    --md-sys-color-outline: #747973;
+
+    --md-sys-color-primary: #9b4131;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #ffdad3;
+    --md-sys-color-on-primary-container: #3f0300;
+
+    --md-sys-color-secondary: #9c413b;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #ffdad5;
+    --md-sys-color-on-secondary-container: #410002;
+
+    --md-sys-color-tertiary: #6d5d10;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #f9e181;
+    --md-sys-color-on-tertiary-container: #211b00;
+
+    --shadow-1:
+      0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px 1px rgba(0, 0, 0, 0.02);
+    --shadow-2:
+      0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 2px 6px 2px rgba(0, 0, 0, 0.02);
+    --shadow-3:
+      0 4px 8px 3px rgba(0, 0, 0, 0.02), 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-body);
+}
+
+body {
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+  min-height: 100vh;
+  /* Anti-gravity subtle gradient layer for depth */
+  background-image:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 180, 166, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(223, 198, 107, 0.05) 0%,
+      transparent 50%
+    );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(18, 18, 18, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2);
+}
+
+[data-theme="light"] .glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-panel-elevated {
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3);
+  /* "Antigravity" interactive state */
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="light"] .glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.glass-panel-elevated:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 24px -4px rgba(0, 0, 0, 0.4),
+    0 8px 16px -8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .glass-panel-elevated:hover {
+  box-shadow:
+    0 12px 24px -4px rgba(0, 0, 0, 0.1),
+    0 8px 16px -8px rgba(0, 0, 0, 0.05);
+}
+
+/* Typography styles */
+.display-large {
+  font-size: 3.5rem;
+  line-height: 4rem;
+  letter-spacing: -0.04em;
+}
+.display-medium {
+  font-size: 2.75rem;
+  line-height: 3.25rem;
+  letter-spacing: -0.02em;
+}
+.display-small {
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+}
+.headline-large {
+  font-size: 2rem;
+  line-height: 2.5rem;
+}
+.headline-medium {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+}
+.headline-small {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.title-large {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+.title-medium {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.title-small {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.body-large {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.03em;
+}
+.body-medium {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.01em;
+}
+.body-small {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+}
+
+/* Form & UI Globals */
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: var(--font-family-body);
+}
+
+a {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-surface-variant);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-outline);
+}
