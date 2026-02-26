@@ -1,15 +1,14 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Sparkles, Database, Users, Video, DollarSign, Sun, Moon } from 'lucide-react';
-import Logo from './Logo';
+import { Zap, Database, Users, Repeat, DollarSign, Sun, Moon } from 'lucide-react';
 import './Navigation.css';
 
 export default function Navigation() {
   const navItems = [
-    { path: '/dashboard', icon: Sparkles, label: 'Spark' },
+    { path: '/dashboard', icon: Zap, label: 'Spark' },
     { path: '/vault', icon: Database, label: 'Vault' },
     { path: '/matchmaker', icon: Users, label: 'Match' },
-    { path: '/repurpose', icon: Video, label: 'Lab' },
+    { path: '/repurpose', icon: Repeat, label: 'Lab' },
     { path: '/monetization', icon: DollarSign, label: 'Earn' },
   ];
 
@@ -28,27 +27,25 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="bottom-nav glass-panel">
-      <div className="nav-logo-area">
-         <Logo />
+    <nav className="n-nav">
+      {/* Mobile: Bottom bar */}
+      <div className="n-nav-items">
+        {navItems.map((item) => (
+          <NavLink 
+            key={item.path}
+            to={item.path} 
+            className={({ isActive }) => `n-nav-item ${isActive ? 'active' : ''}`}
+            title={item.label}
+          >
+            <item.icon size={20} strokeWidth={1.5} />
+            <span className="n-nav-label">{item.label}</span>
+            {/* Nothing-style red active dot */}
+          </NavLink>
+        ))}
       </div>
-      {navItems.map((item) => (
-        <NavLink 
-          key={item.path}
-          to={item.path} 
-          className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
-        >
-          <div className="nav-icon-container">
-            <item.icon size={24} className="nav-icon" />
-          </div>
-          <span className="nav-label body-small">{item.label}</span>
-        </NavLink>
-      ))}
-      <div className="theme-toggle-container">
-        <button className="theme-toggle-btn" onClick={toggleTheme} title="Toggle Theme">
-          {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-        </button>
-      </div>
+      <button className="n-theme-toggle" onClick={toggleTheme} title="Toggle Theme">
+        {theme === 'dark' ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
+      </button>
     </nav>
   );
 }

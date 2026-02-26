@@ -1,14 +1,16 @@
-import { Sparkles, Activity } from 'lucide-react';
 import './Logo.css';
 
 export default function Logo() {
   return (
-    <div className="logo-container">
-      <div className="logo-icon-wrap">
-        <Activity size={24} className="logo-icon primary-icon" />
-        <Sparkles size={14} className="logo-icon secondary-icon" />
+    <div className="n-logo">
+      <div className="n-logo-dot-circle">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <span key={i} className="n-logo-dot" style={{
+            transform: `rotate(${i * 30}deg) translateY(-10px)`
+          }} />
+        ))}
       </div>
-      <span className="logo-text display-small">Vibe Collab AI</span>
+      <span className="n-logo-text">VIBE COLLAB</span>
     </div>
   );
 }

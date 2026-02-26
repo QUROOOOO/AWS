@@ -10,8 +10,8 @@ const MOCK_PROFILES = [
     avatar: "KR",
     vibeMatch: 95,
     skills: ["Editing", "Transitions", "Premiere Pro"],
-    bio: "Specializing in fast-paced cinematic vlogs and street food shorts. Let's make your content viral!",
-    portfolio: "12 Projects Completed",
+    bio: "Fast-paced cinematic vlogs and street food shorts. Let's make your content viral!",
+    portfolio: "12 Projects",
     isLiked: false
   },
   {
@@ -20,9 +20,9 @@ const MOCK_PROFILES = [
     role: "Scriptwriter",
     avatar: "AS",
     vibeMatch: 88,
-    skills: ["Comedy Skits", "Hooks", "Kannada/English"],
-    bio: "I write high-retention scripts for comedy creators. Let's get those watch hours up.",
-    portfolio: "45 Scripts Written",
+    skills: ["Comedy Skits", "Hooks", "Regional"],
+    bio: "High-retention scripts for comedy creators. Let's get those watch hours up.",
+    portfolio: "45 Scripts",
     isLiked: false
   },
   {
@@ -31,9 +31,53 @@ const MOCK_PROFILES = [
     role: "VFX Artist",
     avatar: "RM",
     vibeMatch: 72,
-    skills: ["After Effects", "3D Elements", "Color Grading"],
-    bio: "Cinematic color grading and 3D floating text elements for tech reviewers.",
-    portfolio: "8 Projects Completed",
+    skills: ["After Effects", "3D", "Color Grading"],
+    bio: "Cinematic color grading and floating text for tech reviews.",
+    portfolio: "8 Projects",
+    isLiked: false
+  },
+  {
+    id: 4,
+    name: "Priya D.",
+    role: "Thumbnail Designer",
+    avatar: "PD",
+    vibeMatch: 91,
+    skills: ["Photoshop", "CTR Optimization", "Branding"],
+    bio: "I design thumbnails that get clicks. 200+ creators trust me.",
+    portfolio: "320 Thumbnails",
+    isLiked: false
+  },
+  {
+    id: 5,
+    name: "Vikram J.",
+    role: "Music Producer",
+    avatar: "VJ",
+    vibeMatch: 66,
+    skills: ["Beats", "Sound Design", "Copyright-Free"],
+    bio: "Original beats and sound effects for creators. No copyright issues.",
+    portfolio: "80+ Tracks",
+    isLiked: false
+  },
+  {
+    id: 6,
+    name: "Meera K.",
+    role: "Social Media Manager",
+    avatar: "MK",
+    vibeMatch: 84,
+    skills: ["Analytics", "Scheduling", "Growth"],
+    bio: "Grew 15 creator accounts from 0 to 100K. Data-driven strategy.",
+    portfolio: "15 Accounts",
+    isLiked: false
+  },
+  {
+    id: 7,
+    name: "Arjun T.",
+    role: "Motion Graphics",
+    avatar: "AT",
+    vibeMatch: 78,
+    skills: ["After Effects", "Lottie", "Logo Animation"],
+    bio: "Animated intros, outros, and lower thirds for professional channels.",
+    portfolio: "55 Projects",
     isLiked: false
   }
 ];
@@ -42,11 +86,8 @@ export default function SkillMatchmaker() {
   const [profiles, setProfiles] = useState(MOCK_PROFILES);
   const [analyzingVibe, setAnalyzingVibe] = useState(true);
 
-  // Simulate "Semantic AI Vibe-Check" loading state
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setAnalyzingVibe(false);
-    }, 2000);
+    const timer = setTimeout(() => setAnalyzingVibe(false), 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -56,42 +97,42 @@ export default function SkillMatchmaker() {
 
   return (
     <div className="matchmaker-container">
-      <header className="page-header glass-panel">
-        <h1 className="headline-medium">Collab Finder</h1>
-        <p className="body-medium text-muted">Semantic AI Team Building</p>
+      <header className="page-header">
+        <h1 className="page-title">Collab Finder</h1>
+        <p className="body-small text-muted">Semantic AI team building.</p>
       </header>
 
       {analyzingVibe ? (
         <div className="vibe-loader">
           <div className="radar-spinner"></div>
-          <p className="body-large text-primary">Scanning for Vibe Matches...</p>
-          <p className="body-small text-muted">Analyzing your content style</p>
+          <p className="body-large text-primary">Scanning for matches...</p>
+          <p className="body-small text-muted">Analyzing your content profile</p>
         </div>
       ) : (
         <div className="profiles-feed">
           <div className="feed-controls">
-            <span className="body-medium text-muted">Based on your recent aesthetic</span>
+            <span className="body-small font-semibold text-muted" style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }}>Recommended</span>
           </div>
 
           <div className="profiles-list">
             {profiles.map(profile => (
-              <div key={profile.id} className="profile-card glass-panel-elevated">
+              <div key={profile.id} className="profile-card">
                 <div className="profile-header">
                   <div className="avatar-wrapper">
-                    <div className="avatar title-large">{profile.avatar}</div>
+                    <div className="avatar">{profile.avatar}</div>
                   </div>
                   <div className="profile-info">
-                    <h3 className="title-large">{profile.name}</h3>
+                    <h3>{profile.name}</h3>
                     <p className="body-small text-primary font-semibold">{profile.role}</p>
                   </div>
-                  <button className="connect-btn">
-                     <MessageCircle size={20} />
+                  <button className="connect-btn" title="Message">
+                    <MessageCircle size={18} />
                   </button>
                 </div>
 
                 <div className="vibe-match-section">
                   <div className="vibe-match-header">
-                    <span className="body-medium font-semibold">Vibe Match</span>
+                    <span className="body-small font-semibold">Vibe Match</span>
                     <span className={`body-medium font-semibold ${profile.vibeMatch > 90 ? 'text-success' : 'text-primary'}`}>
                       {profile.vibeMatch}%
                     </span>
@@ -103,31 +144,31 @@ export default function SkillMatchmaker() {
                     ></div>
                   </div>
                   {profile.vibeMatch > 90 && (
-                    <div className="perfect-match-badge body-small">
-                      <Star size={12} className="inline-icon" /> Highly Recommended for your style
+                    <div className="perfect-match-badge">
+                      <Star size={12} /> Recommended
                     </div>
                   )}
                 </div>
 
                 <div className="skills-container">
                   {profile.skills.map((skill, idx) => (
-                    <span key={idx} className="skill-tag body-small">
-                      {skill}
-                    </span>
+                    <span key={idx} className="skill-tag">{skill}</span>
                   ))}
                 </div>
 
-                <p className="body-medium bio-text">"{profile.bio}"</p>
+                <p className="bio-text">"{profile.bio}"</p>
 
                 <div className="profile-footer">
-                  <span className="body-small text-muted"><Check size={14} className="inline-icon"/> {profile.portfolio}</span>
+                  <span className="body-small text-muted" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <Check size={14} className="text-primary"/> {profile.portfolio}
+                  </span>
                   <div className="action-buttons">
-                    <button className="icon-btn text-muted"><Share2 size={20} /></button>
+                    <button className="icon-btn text-muted"><Share2 size={18} /></button>
                     <button 
                       className={`icon-btn ${profile.isLiked ? 'text-primary' : 'text-muted'}`}
                       onClick={() => toggleLike(profile.id)}
                     >
-                      <Heart size={20} fill={profile.isLiked ? 'currentColor' : 'none'} />
+                      <Heart size={18} fill={profile.isLiked ? 'currentColor' : 'none'} />
                     </button>
                   </div>
                 </div>

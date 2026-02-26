@@ -1,23 +1,37 @@
+/* ============================================
+   APP SHELL — Nothing OS
+   Pure black canvas, no ambient effects
+   ============================================ */
+
 .app-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  width: 100vw;
-  overflow-x: hidden;
+  width: 100%;
   position: relative;
+  background: var(--n-bg);
 }
 
 .main-content {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding-bottom: 80px; /* Space for bottom nav on mobile */
+  padding-bottom: 80px; /* Mobile nav space */
   position: relative;
   z-index: 1;
   width: 100%;
 }
 
-/* Desktop Layout (True Responsiveness) */
+.auth-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Desktop Layout */
 @media (min-width: 768px) {
   .app-container {
     flex-direction: row;
@@ -25,60 +39,9 @@
   
   .main-content {
     padding-bottom: 0;
-    margin-left: 240px; /* Space for side navigation */
-    max-width: 1200px;
+    margin-left: 80px; /* Sidebar width */
+    max-width: 1100px;
     margin-right: auto;
-    padding: var(--space-24);
+    padding: var(--space-32) var(--space-48);
   }
-}
-
-/* Ambient Background Orbs */
-.ambient-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.15;
-  animation: floatOrb 20s infinite ease-in-out alternate;
-}
-
-[data-theme="light"] .orb {
-  opacity: 0.3; /* stronger in light mode to be visible */
-}
-
-.orb-1 {
-  width: 60vw;
-  height: 60vw;
-  max-width: 600px;
-  max-height: 600px;
-  background: var(--md-sys-color-primary);
-  top: -10%;
-  left: -10%;
-}
-
-.orb-2 {
-  width: 50vw;
-  height: 50vw;
-  max-width: 500px;
-  max-height: 500px;
-  background: var(--md-sys-color-tertiary);
-  bottom: -10%;
-  right: -10%;
-  animation-delay: -10s;
-}
-
-@keyframes floatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(10%, 10%) scale(1.1); }
-  100% { transform: translate(-5%, 15%) scale(0.9); }
 }

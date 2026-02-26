@@ -43,18 +43,18 @@ export default function ResearchVault() {
 
   return (
     <div className="vault-container">
-      <header className="page-header glass-panel">
-        <h1 className="headline-medium">Smart Vault</h1>
-        <p className="body-medium text-muted">AI Trend Analysis & Hooks</p>
+      <header className="page-header">
+        <h1 className="page-title">Smart Vault</h1>
+        <p className="body-large text-muted" style={{ marginTop: 'var(--space-8)' }}>AI-driven trend analysis & viral hooks.</p>
         
         <div className="search-bar">
-          <Search size={20} className="text-muted" />
+          <Search size={22} className="text-muted" />
           <input 
             type="text" 
             placeholder="Search trends, niches..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="search-input body-large"
+            className="search-input title-large"
           />
         </div>
 
@@ -69,20 +69,20 @@ export default function ResearchVault() {
              </button>
           ))}
           <button className="chip filter-btn">
-             <Filter size={16} />
+             <Filter size={18} />
           </button>
         </div>
       </header>
 
       <div className="trends-feed">
         <div className="section-title">
-          <TrendingUp size={20} className="text-primary" />
-          <h2 className="title-large">Live Regional Trends</h2>
+          <h2 className="headline-medium" style={{ fontFamily: 'var(--font-family-display)', fontWeight: 700 }}>Live Radar</h2>
+          <TrendingUp size={24} className="text-primary" />
         </div>
 
         <div className="trends-list">
           {filteredTrends.map(trend => (
-            <div key={trend.id} className="trend-card glass-panel-elevated">
+            <div key={trend.id} className="trend-card">
               <div className="trend-header">
                 <span className="badge category-badge">{trend.category}</span>
                 <span className={`match-score ${trend.matchScore > 90 ? 'high' : ''}`}>
@@ -90,14 +90,14 @@ export default function ResearchVault() {
                 </span>
               </div>
               
-              <h3 className="title-medium">{trend.title}</h3>
+              <h3>{trend.title}</h3>
               
               <div className="hooks-container">
                 <div className="hooks-header">
-                  <span className="body-small text-muted">Suggested Hooks</span>
+                  <span className="title-small text-muted" style={{ textTransform: 'uppercase' }}>Suggested Hooks</span>
                   {trend.isAIGenerated && (
                     <span className="ai-indicator body-small">
-                      <Sparkles size={12} /> AI Gen
+                      <Sparkles size={14} /> AI Gen
                     </span>
                   )}
                 </div>
@@ -110,8 +110,8 @@ export default function ResearchVault() {
               </div>
 
               <button className="action-row text-primary">
-                <span className="button-text font-semibold">Use this Trend</span>
-                <ChevronRight size={16} />
+                <span className="button-text font-semibold">Integrate Trend</span>
+                <ChevronRight size={18} />
               </button>
             </div>
           ))}

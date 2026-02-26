@@ -1,0 +1,12 @@
+{
+  "BackendStack": {
+    "VibeCollabApiEndpoint5D193839": "https://si1uljs43l.execute-api.ap-south-1.amazonaws.com/prod/",
+    "UserPoolClientId": "38fp31ldvukgfkq1bva2gpont6",
+    "VideoBucketName": "backendstack-vibecollabvideobucket8ac9c3c0-ofkltbuv2bcs",
+    "UserPoolId": "ap-south-1_f3PzVfTuF",
+    "UsersTableName": "BackendStack-UsersTable9725E9C8-QY6JO98IMTGM",
+    "ContentTableName": "BackendStack-ContentTableA82027C3-8O7NKVJVGP4T",
+    "ApiEndpoint": "https://si1uljs43l.execute-api.ap-south-1.amazonaws.com/prod/",
+    "ImageBucketName": "backendstack-vibecollabimagebucket1968a6d4-cajtiwi7ys17"
+  }
+}

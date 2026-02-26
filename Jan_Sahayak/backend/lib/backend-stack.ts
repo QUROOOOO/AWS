@@ -103,7 +103,7 @@ export class BackendStack extends cdk.Stack {
     // ==========================================
     // Shared NodeJs Lambda properties
     const lambdaProps = {
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_20_X,
       handler: 'index.handler',
       environment: {
         USERS_TABLE: usersTable.tableName,
@@ -120,18 +120,14 @@ export class BackendStack extends cdk.Stack {
     });
     contentTable.grantReadWriteData(sparkHandler);
 
-    // Bedrock Generator Handler
+    // Mock AI Generator Handler (no Bedrock — zero cost)
+    // Returns templated responses instead of calling a paid AI model.
+    // Swap this for real Bedrock integration when budget allows.
     const generateHandler = new lambda.Function(this, 'GenerateHandler', {
       ...lambdaProps,
       code: lambda.Code.fromAsset(path.join(__dirname, 'handlers/generate')),
-      timeout: cdk.Duration.seconds(15), // AI needs more time
+      timeout: cdk.Duration.seconds(10),
     });
-    
-    // Grant Bedrock permissions to the generateHandler
-    generateHandler.addToRolePolicy(new cdk.aws_iam.PolicyStatement({
-      actions: ['bedrock:InvokeModel'],
-      resources: ['*'], // In production, scope to specific model ARNs
-    }));
 
     // Repurpose Video Async Handler
     const repurposeHandler = new lambda.Function(this, 'RepurposeHandler', {
